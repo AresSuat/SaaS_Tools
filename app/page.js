@@ -20,8 +20,15 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <h1>Özet</h1>
-      <p className="lead">Açık teklifler, bekleyen faturalar ve vadesi geçen tutarlar.</p>
+      <div className="toolbar dashboard-head">
+        <div>
+          <h1>Özet</h1>
+          <p className="lead">Açık teklifler, bekleyen faturalar ve vadesi geçen tutarlar.</p>
+        </div>
+        <Link className="btn" href="/teklifler/yeni">
+          Yeni teklif
+        </Link>
+      </div>
       {account.upgrade_status === "requested" ? (
         <p className="okbox">Yükseltme talebiniz kayıtlı. Plan: 29 USD / ay. Bu sürümde ödeme alınmıyor.</p>
       ) : (
@@ -55,9 +62,6 @@ export default async function DashboardPage() {
       <section className="card" style={{ marginTop: 16 }}>
         <div className="toolbar">
           <h2>Açık teklifler</h2>
-          <Link className="btn" href="/teklifler/yeni">
-            Yeni teklif
-          </Link>
         </div>
         {data.openQuotes.length === 0 ? (
           <p className="empty">Açık teklif yok.</p>

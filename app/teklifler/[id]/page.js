@@ -69,11 +69,11 @@ export default async function QuoteDetailPage({ params }) {
               </button>
             </ActionForm>
           ) : null}
-          <ActionForm action={acceptQuoteAction} className="form">
+          <ActionForm action={acceptQuoteAction} className="form" requireDate="dueDate">
             <input type="hidden" name="id" value={quote.id} />
             <label>
               Fatura vadesi
-              <input type="date" name="dueDate" defaultValue={addDaysIso(14)} required />
+              <input type="date" name="dueDate" defaultValue={addDaysIso(14)} />
             </label>
             <button className="btn" type="submit">
               Kabul et ve faturaya dönüştür

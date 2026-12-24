@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { saveQuoteAction } from "../app/actions.js";
 import { formatMoney } from "../lib/format.js";
+import { parseCurrency, parseItems } from "../lib/validate.js";
 
 const emptyItem = () => ({ description: "", quantity: "1", unitPrice: "" });
 
@@ -33,7 +34,24 @@ export function QuoteForm({ clients, quote }) {
   return (
     <form
       className="card form"
-      action={async (formData) => {
+      noValidate
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const clientId = String(formData.get("clientId") || "");
+        if (!clientId) {
+          setError("Müşteri seçin.");
+          return;
+        }
+        if (!parseCurrency(currency)) {
+          setError("Para birimi TRY veya USD olmalı.");
+          return;
+        }
+        const parsedItems = parseItems(items);
+        if (parsedItems.error) {
+          setError(parsedItems.error);
+          return;
+        }
         formData.set("items", JSON.stringify(items));
         formData.set("currency", currency);
         const result = await saveQuoteAction(formData);
@@ -43,7 +61,7 @@ export function QuoteForm({ clients, quote }) {
       {quote ? <input type="hidden" name="id" value={quote.id} /> : null}
       <label>
         Müşteri
-        <select name="clientId" defaultValue={quote?.client_id || ""} required>
+        <select name="clientId" defaultValue={quote?.client_id || ""}>
           <option value="">Müşteri seçin</option>
           {clients.map((client) => (
             <option key={client.id} value={client.id}>
@@ -72,7 +90,6 @@ export function QuoteForm({ clients, quote }) {
                   next[index] = { ...item, description: event.target.value };
                   setItems(next);
                 }}
-                required
               />
             </label>
             <label>
@@ -85,7 +102,6 @@ export function QuoteForm({ clients, quote }) {
                   next[index] = { ...item, quantity: event.target.value };
                   setItems(next);
                 }}
-                required
               />
             </label>
             <label>
@@ -98,7 +114,6 @@ export function QuoteForm({ clients, quote }) {
                   next[index] = { ...item, unitPrice: event.target.value };
                   setItems(next);
                 }}
-                required
               />
             </label>
             <button

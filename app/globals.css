@@ -65,6 +65,9 @@ button, input, select, textarea { font: inherit; }
   letter-spacing: -0.03em;
 }
 .lead { color: var(--muted); margin: 0 0 24px; }
+.dashboard-head { align-items: flex-start; margin-bottom: 8px; }
+.dashboard-head .lead { margin-bottom: 16px; }
+.dashboard-head .btn { flex-shrink: 0; }
 
 .grid { display: grid; gap: 16px; }
 .stats { grid-template-columns: repeat(3, 1fr); }
@@ -183,5 +186,6 @@ textarea { min-height: 96px; resize: vertical; }
     padding: 8px 4px;
   }
   .bottom-nav a.active { color: var(--accent); font-weight: 700; }
-  .page { margin-bottom: 140px; padding-bottom: 24px; }
+  .page { margin-bottom: 0; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .dashboard-head { padding-top: 4px; }
 }

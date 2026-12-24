@@ -57,11 +57,11 @@ export default async function InvoiceDetailPage({ params }) {
 
       {invoice.status !== "paid" ? (
         <section className="card stack">
-          <ActionForm action={updateDueDateAction} className="form">
+          <ActionForm action={updateDueDateAction} className="form" requireDate="dueDate">
             <input type="hidden" name="id" value={invoice.id} />
             <label>
               Vade tarihi
-              <input type="date" name="dueDate" defaultValue={dueValue} required />
+              <input type="date" name="dueDate" defaultValue={dueValue} />
             </label>
             <button className="btn secondary" type="submit">
               Vadeyi güncelle
