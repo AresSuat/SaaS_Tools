@@ -9,7 +9,7 @@ Küçük ajanslar ve serbest çalışanlar için Türkçe teklif, fatura ve vade
 - Kabul edilen teklifin faturaya dönüşmesi
 - Vade ve gecikmiş ödeme hatırlatması
 - Özet paneli
-- Ajans planı: 29 USD / ay (bu sürümde ödeme alınmaz)
+- Ajans planı: 29 USD / ay, Stripe Checkout ile aylık abonelik
 
 ## Geliştirme
 

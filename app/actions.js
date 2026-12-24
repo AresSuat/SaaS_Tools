@@ -11,7 +11,6 @@ import {
   deleteClient,
   markInvoicePaid,
   markReminderSent,
-  requestUpgrade,
   setQuoteStatus,
   updateClient,
   updateInvoiceDueDate,
@@ -153,9 +152,3 @@ export async function markReminderSentAction(formData) {
   return { ok: true };
 }
 
-export async function upgradePlanAction() {
-  const { owner } = await requireOwner();
-  await requestUpgrade(owner);
-  revalidatePath("/plan");
-  revalidatePath("/");
-}

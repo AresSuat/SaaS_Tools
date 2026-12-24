@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StatusBadge } from "../components/StatusBadge.js";
 import { formatMoney } from "../lib/format.js";
+import { planState } from "../lib/billing.js";
 import { dashboard, ensureAccount } from "../lib/store.js";
 import { getViewer, ownerId } from "../lib/session.js";
 
@@ -17,6 +18,7 @@ export default async function DashboardPage() {
   const owner = ownerId(viewer);
   const [account, data] = await Promise.all([ensureAccount(owner), dashboard(owner)]);
   const overdueLabels = Object.entries(data.overdueTotals);
+  const plan = planState(account);
 
   return (
     <>
@@ -29,12 +31,11 @@ export default async function DashboardPage() {
           Yeni teklif
         </Link>
       </div>
-      {account.upgrade_status === "requested" ? (
-        <p className="okbox">Yükseltme talebiniz kayıtlı. Plan: 29 USD / ay. Bu sürümde ödeme alınmıyor.</p>
+      {plan.key === "active" ? (
+        <p className="okbox">Ajans planınız aktif. 29 USD / ay.</p>
       ) : (
         <p className="notice">
-          Planınız şu an ücretsiz başlangıç. Ajans planı 29 USD / ay.{" "}
-          <Link href="/plan">Planı gör</Link>
+          Planınız: {plan.label}. Ajans planı 29 USD / ay. <Link href="/plan">Planı gör</Link>
         </p>
       )}
       <div className="grid stats" style={{ marginTop: 16 }}>
